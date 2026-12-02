@@ -541,7 +541,8 @@ class Arrangement(object):
             .nyd().rest(1, 1).to(1, 3) \
             .sf().rest(2, 9).to(2, 15).work(2, 5).to(2, 6).in_lieu(2, 14).to(2, 15) \
             .ld().rest(5, 1).to(5, 7).work(4, 30).work(5, 8).in_lieu(5, 5).to(5, 6) \
-            .nd().rest(10, 1).to(10, 7).work(10, 8).to(10, 9).in_lieu(10, 6).to(10, 7)
+            .nd().rest(10, 1).to(10, 7).work(10, 8).to(10, 9).in_lieu(10, 6).to(10, 7) \
+            .nyd().work(12, 31)
 
     def _2004(self):
         """

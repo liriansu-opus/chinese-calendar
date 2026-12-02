@@ -15,7 +15,9 @@ class InLieuTests(unittest.TestCase):
                 list(filter(lambda date: date.year == year, chinese_calendar.in_lieu_days.keys()))
             )
             workdays_amount = len(list(filter(lambda date: date.year == year, chinese_calendar.workdays.keys())))
-            if year == 2006:
+            if year == 2005:
+                in_lieu_days_amount += 1  # 05年要补班06年的元旦假期
+            elif year == 2006:
                 in_lieu_days_amount += 2  # 06年要补班07年的元旦假期
             elif year == 2007:
                 workdays_amount += 2  # 07年可以享受06年补班的假
