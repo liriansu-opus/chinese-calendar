@@ -693,6 +693,7 @@ workdays = {
     datetime.date(year=2005, month=5, day=8): Holiday.labour_day.value,
     datetime.date(year=2005, month=10, day=8): Holiday.national_day.value,
     datetime.date(year=2005, month=10, day=9): Holiday.national_day.value,
+    datetime.date(year=2005, month=12, day=31): Holiday.new_years_day.value,
     datetime.date(year=2006, month=1, day=28): Holiday.spring_festival.value,
     datetime.date(year=2006, month=2, day=5): Holiday.spring_festival.value,
     datetime.date(year=2006, month=4, day=29): Holiday.labour_day.value,

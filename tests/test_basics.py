@@ -40,6 +40,8 @@ class BasicTests(unittest.TestCase):
             ((2018, 2, 11), (False, Holiday.spring_festival.value)),
             ((2018, 2, 12), (False, None)),
             ((2018, 2, 15), (True, Holiday.spring_festival.value)),
+            # Saturday worked for the 2006 New Year's Day holiday
+            ((2005, 12, 31), (False, Holiday.new_years_day.value)),
         ]
         for date, expected_result in cases:
             self.assertEqual(expected_result, get_holiday_detail(datetime.date(*date)))
