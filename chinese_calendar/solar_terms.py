@@ -45,7 +45,7 @@ SOLAR_TERMS_C_NUMS = {
     SolarTerms.the_summer_solstice: [22.2, 21.37],
     SolarTerms.lesser_heat: [7.928, 7.108],
     SolarTerms.greater_heat: [23.65, 22.83],
-    SolarTerms.the_beginning_of_autumn: [28.35, 7.5],
+    SolarTerms.the_beginning_of_autumn: [8.35, 7.5],
     SolarTerms.the_end_of_heat: [23.95, 23.13],
     SolarTerms.white_dew: [8.44, 7.646],
     SolarTerms.the_autumn_equinox: [23.822, 23.042],

@@ -663,3 +663,16 @@ class SolarTermTests(unittest.TestCase):
         actual = chinese_calendar.get_solar_terms(start, end)
         expected = []
         self.assertEqual(expected, actual)
+
+    def test_the_beginning_of_autumn_in_the_20th_century(self):
+        # Dates from the Hong Kong Observatory's Gregorian-Lunar calendar tables
+        for expected in [
+            datetime.date(1901, 8, 8),
+            datetime.date(1903, 8, 9),
+            datetime.date(1950, 8, 8),
+            datetime.date(1999, 8, 8),
+        ]:
+            start = datetime.date(expected.year, 8, 1)
+            end = datetime.date(expected.year, 8, 31)
+            actual = chinese_calendar.get_solar_terms(start, end)
+            self.assertIn((expected, "立秋"), actual)
