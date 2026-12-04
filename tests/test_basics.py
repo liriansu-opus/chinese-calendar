@@ -4,7 +4,7 @@ from __future__ import absolute_import, unicode_literals
 import datetime
 import unittest
 
-from chinese_calendar import Holiday, get_holiday_detail, is_holiday, is_workday
+from chinese_calendar import Holiday, get_holiday_detail, is_holiday, is_makeup_workday, is_workday
 
 
 class BasicTests(unittest.TestCase):
@@ -33,6 +33,15 @@ class BasicTests(unittest.TestCase):
         for date in dates:
             self.assertFalse(is_holiday(date))
             self.assertTrue(is_workday(date))
+
+    def test_makeup_workday(self):
+        self.assertTrue(is_makeup_workday(datetime.date(2021, 5, 8)))  # Saturday
+        self.assertTrue(is_makeup_workday(datetime.datetime(2018, 2, 11, 18)))  # Sunday
+        self.assertFalse(is_makeup_workday(datetime.date(2021, 5, 9)))  # regular weekend
+        self.assertFalse(is_makeup_workday(datetime.date(2021, 5, 10)))  # regular weekday
+        self.assertFalse(is_makeup_workday(datetime.date(2021, 5, 1)))  # holiday on a weekend
+        with self.assertRaises(NotImplementedError):
+            is_makeup_workday(datetime.date(2001, 1, 1))
 
     def test_detail(self):
         cases = [

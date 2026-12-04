@@ -69,6 +69,16 @@ def is_workday(date):
     return bool(date in workdays.keys() or (weekday <= 4 and date not in holidays.keys()))
 
 
+def is_makeup_workday(date):
+    """Return whether a Saturday or Sunday is a scheduled workday.
+
+    :type date: datetime.date | datetime.datetime
+    :rtype: bool
+    """
+    date = _validate_date(date)
+    return date.weekday() >= 5 and date in workdays
+
+
 def is_in_lieu(date):
     """
     check if one date is in lieu in China.

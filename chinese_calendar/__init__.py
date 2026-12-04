@@ -11,6 +11,7 @@ from .utils import (
     get_workdays,
     is_holiday,
     is_in_lieu,
+    is_makeup_workday,
     is_workday,
 )
 
@@ -22,6 +23,7 @@ __all__ = [
     "workdays",
     "is_holiday",
     "is_in_lieu",
+    "is_makeup_workday",
     "is_workday",
     "get_holiday_detail",
     "get_solar_terms",
