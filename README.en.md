@@ -44,6 +44,9 @@ assert holiday_name == calendar.Holiday.labour_day.value
 import chinese_calendar
 assert chinese_calendar.is_in_lieu(datetime.date(2006, 2, 1)) is False
 assert chinese_calendar.is_in_lieu(datetime.date(2006, 2, 2)) is True
+
+# Check whether a weekend day is a scheduled make-up workday
+assert chinese_calendar.is_makeup_workday(datetime.date(2021, 5, 8)) is True
 ```
 
 ## Other Languages
