@@ -178,12 +178,18 @@ def get_solar_terms(start, end):
     通式寿星公式：[Y×D+C]-L
     []里面取整数； Y=年数的后2位数； D=0.2422； L=Y/4，小寒、大寒、立春、雨水的 L=(Y-1)/4
 
-    :type start: datetime.date
+    :type start: datetime.date | datetime.datetime
     :param start: 开始日期
-    :type end: datetime.date
+    :type end: datetime.date | datetime.datetime
     :param end: 结束日期
     :rtype: list[(datetime.date, str)]
     """
+    start, end = map(_wrap_date, (start, end))
+    for date in (start, end):
+        if not isinstance(date, datetime.date):
+            raise NotImplementedError(
+                "unsupported type {}, expected type is datetime.date".format(type(date))
+            )
     if not 1900 <= start.year <= 2100 or not 1900 <= end.year <= 2100:
         raise NotImplementedError("only year between [1900, 2100] supported")
     D = 0.2422
