@@ -663,3 +663,21 @@ class SolarTermTests(unittest.TestCase):
         actual = chinese_calendar.get_solar_terms(start, end)
         expected = []
         self.assertEqual(expected, actual)
+
+    def test_get_solar_terms_accepts_datetime(self):
+        # Every other public function accepts datetime.datetime and
+        # treats it as its date; get_solar_terms used to crash comparing
+        # datetime with date.
+        expected = chinese_calendar.get_solar_terms(
+            datetime.date(2023, 1, 1), datetime.date(2023, 12, 31)
+        )
+        actual = chinese_calendar.get_solar_terms(
+            datetime.datetime(2023, 1, 1, 12, 30),
+            datetime.datetime(2023, 12, 31, 23, 59),
+        )
+        self.assertEqual(expected, actual)
+        self.assertEqual(len(actual), 24)
+
+    def test_get_solar_terms_rejects_unsupported_type(self):
+        with self.assertRaises(NotImplementedError):
+            chinese_calendar.get_solar_terms("2023-01-01", datetime.date(2023, 12, 31))
