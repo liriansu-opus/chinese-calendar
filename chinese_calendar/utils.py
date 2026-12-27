@@ -63,10 +63,12 @@ def is_workday(date):
     :type date: datetime.date | datetime.datetime
     :rtype: bool
     """
-    date = _validate_date(date)
+    return _is_workday(_validate_date(date))
 
-    weekday = date.weekday()
-    return bool(date in workdays.keys() or (weekday <= 4 and date not in holidays.keys()))
+
+def _is_workday(date):
+    """Check a date already validated individually or by both endpoints of a range."""
+    return date in workdays or (date.weekday() < 5 and date not in holidays)
 
 
 def is_in_lieu(date):
@@ -128,7 +130,7 @@ def get_holidays(start, end, include_weekends=True):
     """
     start, end = _validate_date(start, end)
     if include_weekends:
-        return list(filter(is_holiday, get_dates(start, end)))
+        return [date for date in get_dates(start, end) if not _is_workday(date)]
     return list(filter(lambda x: x in holidays, get_dates(start, end)))
 
 
@@ -143,9 +145,7 @@ def get_workdays(start, end, include_weekends=True):
     :rtype: list[datetime.date]
     """
     start, end = _validate_date(start, end)
-    if include_weekends:
-        return list(filter(is_workday, get_dates(start, end)))
-    return list(filter(lambda x: is_workday(x) and x.weekday() < 5, get_dates(start, end)))
+    return [date for date in get_dates(start, end) if _is_workday(date) and (include_weekends or date.weekday() < 5)]
 
 
 def find_workday(delta_days=0, date=None):
