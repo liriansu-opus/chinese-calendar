@@ -4,10 +4,14 @@ from __future__ import absolute_import, unicode_literals
 import unittest
 from collections import defaultdict
 
-from chinese_calendar.constants import holidays, workdays
+from chinese_calendar.constants import Holiday, holidays, workdays
 
 
 class HolidayAmountTests(unittest.TestCase):
+    def test_statutory_holiday_days(self):
+        self.assertEqual(4, Holiday.spring_festival.days)
+        self.assertEqual(2, Holiday.labour_day.days)
+
     def test_holiday_amount(self):
         holiday_amounts = defaultdict(int)
         for date in holidays.keys():

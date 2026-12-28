@@ -16,9 +16,9 @@ class Holiday(Enum):
         return obj
 
     new_years_day = "New Year's Day", "元旦", 1
-    spring_festival = "Spring Festival", "春节", 3
+    spring_festival = "Spring Festival", "春节", 4
     tomb_sweeping_day = "Tomb-sweeping Day", "清明", 1
-    labour_day = "Labour Day", "劳动节", 1
+    labour_day = "Labour Day", "劳动节", 2
     dragon_boat_festival = "Dragon Boat Festival", "端午", 1
     national_day = "National Day", "国庆节", 3
     mid_autumn_festival = "Mid-autumn Festival", "中秋", 1
